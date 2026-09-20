@@ -1,0 +1,15 @@
+*_output.txt
+site/
+pkg/
+Gemfile.lock
+coverage/
+
+# Local cross-repo dev lockfile (Gemfile.local)
+/Gemfile.local.lock
+
+# MkDocs build output is already covered by site/ above.
+# Playwright MCP scratch output
+/.playwright-mcp/
+
+/tmp/
+site

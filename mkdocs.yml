@@ -1,0 +1,174 @@
+# MkDocs configuration for SQA::BI documentation
+site_name: SQA::BI — Bayesian Inference
+site_description: Bayesian inference over discrete outcomes from time series data
+site_author: Dewayne VanHoozer
+site_url: https://madbomber.github.io/sqa-bi
+copyright: Copyright &copy; 2026 Dewayne VanHoozer
+
+# Repository information
+repo_name: madbomber/sqa-bi
+repo_url: https://github.com/MadBomber/sqa-bi
+edit_uri: edit/main/docs/
+
+# Configuration
+theme:
+  name: material
+
+  # Color scheme - default to dark mode
+  palette:
+    # Palette toggle for dark mode (default)
+    - scheme: slate
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Switch to light mode
+
+    # Palette toggle for light mode
+    - scheme: default
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to dark mode
+
+  # Typography
+  font:
+    text: Roboto
+    code: Roboto Mono
+
+  # Theme features
+  features:
+    # Navigation
+    - navigation.instant
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.path
+    - navigation.indexes
+    - navigation.top
+
+    # Table of contents
+    - toc.follow
+
+    # Search
+    - search.suggest
+    - search.highlight
+    - search.share
+
+    # Header
+    - header.autohide
+
+    # Content
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - content.tooltips
+    - content.action.edit
+    - content.action.view
+
+# Link and reference validation. With --strict these become build errors,
+# which is what keeps the cross-references in this site honest.
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+# Plugins
+plugins:
+  - search:
+      separator: '[\s\-,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
+
+# Extensions
+markdown_extensions:
+  # Python Markdown
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      title: On this page
+
+  # Python Markdown Extensions
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.magiclink:
+      repo_url_shorthand: true
+      user: madbomber
+      repo: sqa-bi
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+
+# Extra CSS and JavaScript
+extra_css:
+  - assets/css/custom.css
+
+extra_javascript:
+  - assets/js/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+# Social media and extra configuration
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/madbomber/sqa-bi
+      name: SQA::BI on GitHub
+    - icon: fontawesome/solid/gem
+      link: https://rubygems.org/gems/sqa-bi
+      name: SQA::BI on RubyGems
+
+# Navigation
+nav:
+  - Home: index.md
+  - Getting Started:
+    - Installation: getting-started/installation.md
+    - Quick Start: getting-started/quick-start.md
+    - Core Concepts: getting-started/core-concepts.md
+  - Guide:
+    - The Prior: guide/prior.md
+    - The Likelihood: guide/likelihood.md
+    - The Posterior: guide/posterior.md
+    - The Predictor: guide/predictor.md
+    - Quantifying Uncertainty: guide/uncertainty.md
+    - Tuning and Modeling Choices: guide/tuning.md
+  - LLM Integration:
+    - Overview: llm/index.md
+    - Prior Elicitation: llm/prior-elicitation.md
+    - Likelihood Estimation: llm/likelihood-estimation.md
+    - Providers and Local Models: llm/providers.md
+  - API Reference:
+    - Overview: api/index.md
+    - SQA::BI::Prior: api/prior.md
+    - SQA::BI::Likelihood: api/likelihood.md
+    - SQA::BI::Posterior: api/posterior.md
+    - SQA::BI::TimeSeriesPredictor: api/time-series-predictor.md
+    - SQA::BI::LlmSupport: api/llm-support.md
+    - LLM Elicitors: api/llm-elicitors.md
+  - Examples: examples/index.md
+  - Development: development.md
+  - Exploration Notes: EXPLORATION.md

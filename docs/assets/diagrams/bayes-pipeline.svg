@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 420" font-family="Helvetica, Arial, sans-serif">
+  <!-- Dark theme, transparent background -->
+  <defs>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8be9fd"/>
+    </marker>
+  </defs>
+
+  <text x="470" y="34" text-anchor="middle" fill="#f8f8f2" font-size="22" font-weight="bold">Prior × Likelihood → Posterior</text>
+  <text x="470" y="56" text-anchor="middle" fill="#9aa0b0" font-size="13">one prediction, from belief and evidence to a distribution over outcomes</text>
+
+  <!-- Prior: purple = belief before data -->
+  <rect x="40" y="110" width="230" height="150" rx="12" fill="none" stroke="#bd93f9" stroke-width="2.5"/>
+  <text x="155" y="140" text-anchor="middle" fill="#bd93f9" font-size="16" font-weight="bold">Prior</text>
+  <text x="155" y="162" text-anchor="middle" fill="#9aa0b0" font-size="12" font-style="italic">P(outcome)</text>
+  <text x="155" y="190" text-anchor="middle" fill="#d6d9e0" font-size="12">belief before seeing</text>
+  <text x="155" y="208" text-anchor="middle" fill="#d6d9e0" font-size="12">this feature vector</text>
+  <text x="155" y="234" text-anchor="middle" fill="#9aa0b0" font-size="11">uniform, custom, learned from</text>
+  <text x="155" y="250" text-anchor="middle" fill="#9aa0b0" font-size="11">frequencies, or LLM-elicited</text>
+
+  <!-- Likelihood: amber = evidence -->
+  <rect x="355" y="110" width="230" height="150" rx="12" fill="none" stroke="#ffb86c" stroke-width="2.5"/>
+  <text x="470" y="140" text-anchor="middle" fill="#ffb86c" font-size="16" font-weight="bold">Likelihood</text>
+  <text x="470" y="162" text-anchor="middle" fill="#9aa0b0" font-size="12" font-style="italic">P(features | outcome)</text>
+  <text x="470" y="190" text-anchor="middle" fill="#d6d9e0" font-size="12">how typical these features</text>
+  <text x="470" y="208" text-anchor="middle" fill="#d6d9e0" font-size="12">are of each outcome</text>
+  <text x="470" y="234" text-anchor="middle" fill="#9aa0b0" font-size="11">Gaussian KDE over history,</text>
+  <text x="470" y="250" text-anchor="middle" fill="#9aa0b0" font-size="11">or an LLM over text evidence</text>
+
+  <!-- Posterior: green = result -->
+  <rect x="670" y="110" width="230" height="150" rx="12" fill="none" stroke="#50fa7b" stroke-width="2.5"/>
+  <text x="785" y="140" text-anchor="middle" fill="#50fa7b" font-size="16" font-weight="bold">Posterior</text>
+  <text x="785" y="162" text-anchor="middle" fill="#9aa0b0" font-size="12" font-style="italic">P(outcome | features)</text>
+  <text x="785" y="190" text-anchor="middle" fill="#d6d9e0" font-size="12">updated belief, as a full</text>
+  <text x="785" y="208" text-anchor="middle" fill="#d6d9e0" font-size="12">distribution not a point</text>
+  <text x="785" y="234" text-anchor="middle" fill="#9aa0b0" font-size="11">carries entropy, confidence,</text>
+  <text x="785" y="250" text-anchor="middle" fill="#9aa0b0" font-size="11">KL divergence, sampling</text>
+
+  <!-- Operators between boxes -->
+  <text x="312" y="195" text-anchor="middle" fill="#8be9fd" font-size="30" font-weight="bold">×</text>
+  <text x="627" y="195" text-anchor="middle" fill="#8be9fd" font-size="26" font-weight="bold">→</text>
+
+  <!-- Normalization note -->
+  <line x1="470" y1="285" x2="470" y2="315" stroke="#8be9fd" stroke-width="1.5" marker-end="url(#arrowCyan)" stroke-dasharray="4 3"/>
+  <rect x="245" y="318" width="450" height="60" rx="10" fill="none" stroke="#8be9fd" stroke-width="1.5"/>
+  <text x="470" y="342" text-anchor="middle" fill="#8be9fd" font-size="13" font-weight="bold">normalize by the evidence P(features)</text>
+  <text x="470" y="363" text-anchor="middle" fill="#9aa0b0" font-size="11">divide by the total so the posterior sums to 1 — Ruby does this, exactly, every time</text>
+</svg>

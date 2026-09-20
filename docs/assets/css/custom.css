@@ -1,0 +1,25 @@
+/* Custom styles for SQA::BI documentation */
+
+/* Diagrams are authored for a dark theme on a transparent background.
+   In light mode they need a dark plate behind them to stay legible. */
+[data-md-color-scheme="default"] img[src*="/diagrams/"] {
+  background-color: #282a36;
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+img[src*="/diagrams/"] {
+  width: 100%;
+  height: auto;
+}
+
+/* Outcome scale used throughout the guide: negative red, zero amber,
+   positive green — matching the terminal output of the demos. */
+.outcome-down { color: #ff5555; font-weight: 600; }
+.outcome-flat { color: #ffb86c; font-weight: 600; }
+.outcome-up   { color: #50fa7b; font-weight: 600; }
+
+/* Keep wide probability tables from wrapping mid-number. */
+table td code {
+  white-space: nowrap;
+}

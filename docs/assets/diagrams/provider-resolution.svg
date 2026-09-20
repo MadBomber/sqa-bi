@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" font-family="Helvetica, Arial, sans-serif">
+  <!-- Dark theme, transparent background -->
+  <defs>
+    <marker id="prArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8be9fd"/>
+    </marker>
+    <marker id="prArrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#50fa7b"/>
+    </marker>
+    <marker id="prArrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff5555"/>
+    </marker>
+  </defs>
+
+  <text x="480" y="32" text-anchor="middle" fill="#f8f8f2" font-size="22" font-weight="bold">Provider resolution — local first</text>
+  <text x="480" y="54" text-anchor="middle" fill="#9aa0b0" font-size="13">LlmSupport.resolve_provider, and the two ways a local run quietly becomes a cloud run</text>
+
+  <!-- Step 1: env override -->
+  <rect x="330" y="80" width="300" height="60" rx="10" fill="none" stroke="#f1fa8c" stroke-width="2"/>
+  <text x="480" y="105" text-anchor="middle" fill="#f1fa8c" font-size="13" font-weight="bold">SQA_BI_LLM_PROVIDER set?</text>
+  <text x="480" y="126" text-anchor="middle" fill="#9aa0b0" font-size="11">explicit wins — lms | apfel | cloud</text>
+
+  <path d="M 480 140 L 480 176" fill="none" stroke="#8be9fd" stroke-width="1.6" marker-end="url(#prArrow)"/>
+  <text x="500" y="163" fill="#9aa0b0" font-size="11">no</text>
+
+  <!-- Step 2: LM Studio probe -->
+  <rect x="330" y="178" width="300" height="72" rx="10" fill="none" stroke="#8be9fd" stroke-width="2"/>
+  <text x="480" y="203" text-anchor="middle" fill="#8be9fd" font-size="13" font-weight="bold">GET localhost:1234/v1/models</text>
+  <text x="480" y="223" text-anchor="middle" fill="#d6d9e0" font-size="11">LM Studio — ruby_llm-providers-lms</text>
+  <text x="480" y="240" text-anchor="middle" fill="#9aa0b0" font-size="10">1 second timeout</text>
+
+  <path d="M 480 250 L 480 286" fill="none" stroke="#8be9fd" stroke-width="1.6" marker-end="url(#prArrow)"/>
+  <text x="500" y="273" fill="#9aa0b0" font-size="11">no answer</text>
+
+  <!-- Step 3: apfel probe -->
+  <rect x="330" y="288" width="300" height="72" rx="10" fill="none" stroke="#8be9fd" stroke-width="2"/>
+  <text x="480" y="313" text-anchor="middle" fill="#8be9fd" font-size="13" font-weight="bold">GET 127.0.0.1:11434/v1/models</text>
+  <text x="480" y="333" text-anchor="middle" fill="#d6d9e0" font-size="11">Apfel — Apple Foundation Models</text>
+  <text x="480" y="350" text-anchor="middle" fill="#9aa0b0" font-size="10">1 second timeout</text>
+
+  <path d="M 480 360 L 480 396" fill="none" stroke="#ff5555" stroke-width="1.6" marker-end="url(#prArrowRed)"/>
+  <text x="500" y="383" fill="#9aa0b0" font-size="11">no answer</text>
+
+  <!-- Cloud fallback -->
+  <rect x="330" y="398" width="300" height="72" rx="10" fill="none" stroke="#ff5555" stroke-width="2.5"/>
+  <text x="480" y="423" text-anchor="middle" fill="#ff5555" font-size="13" font-weight="bold">cloud — CLOUD_DEFAULT_MODEL</text>
+  <text x="480" y="443" text-anchor="middle" fill="#d6d9e0" font-size="11">claude-haiku-4-5, needs an API key</text>
+  <text x="480" y="460" text-anchor="middle" fill="#9aa0b0" font-size="10">this fallback is silent — call current_resolution to see it</text>
+
+  <!-- Success branches to the right -->
+  <path d="M 630 214 L 740 214" fill="none" stroke="#50fa7b" stroke-width="1.6" marker-end="url(#prArrowGreen)"/>
+  <path d="M 630 324 L 740 324" fill="none" stroke="#50fa7b" stroke-width="1.6" marker-end="url(#prArrowGreen)"/>
+
+  <rect x="742" y="186" width="200" height="56" rx="10" fill="none" stroke="#50fa7b" stroke-width="2"/>
+  <text x="842" y="210" text-anchor="middle" fill="#50fa7b" font-size="13" font-weight="bold">:lms</text>
+  <text x="842" y="230" text-anchor="middle" fill="#9aa0b0" font-size="10">choose_local_model picks qwen</text>
+
+  <rect x="742" y="296" width="200" height="56" rx="10" fill="none" stroke="#50fa7b" stroke-width="2"/>
+  <text x="842" y="320" text-anchor="middle" fill="#50fa7b" font-size="13" font-weight="bold">:apfel</text>
+  <text x="842" y="340" text-anchor="middle" fill="#9aa0b0" font-size="10">on-device Apple model</text>
+
+  <!-- The two gotchas -->
+  <rect x="20" y="150" width="290" height="230" rx="12" fill="none" stroke="#ffb86c" stroke-width="2"/>
+  <text x="165" y="176" text-anchor="middle" fill="#ffb86c" font-size="13" font-weight="bold">Why the probe fails</text>
+
+  <text x="40" y="204" fill="#ffb86c" font-size="12" font-weight="bold">1 — the server is off</text>
+  <text x="40" y="224" fill="#d6d9e0" font-size="11">The LM Studio desktop app being</text>
+  <text x="40" y="240" fill="#d6d9e0" font-size="11">open is not the same as its HTTP</text>
+  <text x="40" y="256" fill="#d6d9e0" font-size="11">server running.</text>
+  <text x="40" y="276" fill="#8be9fd" font-size="11" font-family="monospace">lms status</text>
+  <text x="40" y="293" fill="#8be9fd" font-size="11" font-family="monospace">lms server start</text>
+
+  <text x="40" y="322" fill="#ffb86c" font-size="12" font-weight="bold">2 — no chat model loaded</text>
+  <text x="40" y="341" fill="#d6d9e0" font-size="11">Embedding and OCR models are</text>
+  <text x="40" y="357" fill="#d6d9e0" font-size="11">rejected, so a server offering only</text>
+  <text x="40" y="373" fill="#d6d9e0" font-size="11">those resolves to no model at all.</text>
+</svg>

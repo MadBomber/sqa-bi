@@ -1,0 +1,30 @@
+# frozen_string_literal: true
+
+# Local cross-repo development Gemfile.
+#
+# sqa-bi ships with no runtime dependency on sqa — the inference math is
+# domain-agnostic, and sqa-bi sits beside sqa-tai at the leaf of the
+# dependency chain so that sqa can depend on IT. But the market-facing
+# example (examples/03_stock_market_prediction_v2.rb) does need sqa, so
+# dev mode resolves it from the sibling checkout.
+#
+# Bundler backs shared_tools down to 0.2.3 here: newer shared_tools pulls
+# ruby_llm-mcp, which pins ruby_llm ~> 1.9 and cannot coexist with the
+# ruby_llm >= 2.0 that sqa and the local provider gems require. That is
+# the same resolution sqa's own Gemfile.local.lock already lands on.
+#
+# Activate with:  BUNDLE_GEMFILE=Gemfile.local bundle <command>
+
+source "https://rubygems.org"
+
+gemspec
+
+gem "sqa",     path: "../sqa"
+gem "sqa-tai", path: "../sqa-tai"
+
+gem "ruby_llm-providers-lms",   require: false
+gem "ruby_llm-providers-apfel", require: false
+
+# sqa and the Alpha Vantage path need these; no longer default gems in Ruby 4.
+gem "csv"
+gem "logger"

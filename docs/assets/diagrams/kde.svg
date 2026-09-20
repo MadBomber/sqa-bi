@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 460" font-family="Helvetica, Arial, sans-serif">
+  <!-- Dark theme, transparent background -->
+  <defs>
+    <marker id="kdeArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8be9fd"/>
+    </marker>
+  </defs>
+
+  <text x="470" y="32" text-anchor="middle" fill="#f8f8f2" font-size="22" font-weight="bold">Gaussian kernel density estimation</text>
+  <text x="470" y="54" text-anchor="middle" fill="#9aa0b0" font-size="13">each stored observation of an outcome contributes a bump; the query point reads off their average</text>
+
+  <!-- Axis -->
+  <line x1="70" y1="330" x2="870" y2="330" stroke="#6272a4" stroke-width="1.5"/>
+  <text x="870" y="356" text-anchor="end" fill="#9aa0b0" font-size="12">distance from the query point, in feature space</text>
+
+  <!-- Individual kernels for outcome +1 (green) -->
+  <path d="M 150 330 Q 210 200 270 330" fill="none" stroke="#50fa7b" stroke-width="1.4" opacity="0.55"/>
+  <path d="M 200 330 Q 260 180 320 330" fill="none" stroke="#50fa7b" stroke-width="1.4" opacity="0.55"/>
+  <path d="M 250 330 Q 310 210 370 330" fill="none" stroke="#50fa7b" stroke-width="1.4" opacity="0.55"/>
+
+  <!-- Observation ticks for +1 -->
+  <circle cx="210" cy="330" r="4" fill="#50fa7b"/>
+  <circle cx="260" cy="330" r="4" fill="#50fa7b"/>
+  <circle cx="310" cy="330" r="4" fill="#50fa7b"/>
+  <text x="260" y="378" text-anchor="middle" fill="#50fa7b" font-size="12" font-weight="bold">observations with outcome +1</text>
+
+  <!-- Individual kernels for outcome -1 (red) -->
+  <path d="M 560 330 Q 620 235 680 330" fill="none" stroke="#ff5555" stroke-width="1.4" opacity="0.55"/>
+  <path d="M 620 330 Q 680 215 740 330" fill="none" stroke="#ff5555" stroke-width="1.4" opacity="0.55"/>
+
+  <circle cx="620" cy="330" r="4" fill="#ff5555"/>
+  <circle cx="680" cy="330" r="4" fill="#ff5555"/>
+  <text x="650" y="378" text-anchor="middle" fill="#ff5555" font-size="12" font-weight="bold">observations with outcome −1</text>
+
+  <!-- Query point -->
+  <line x1="280" y1="120" x2="280" y2="330" stroke="#8be9fd" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle cx="280" cy="330" r="6" fill="#8be9fd"/>
+  <text x="280" y="110" text-anchor="middle" fill="#8be9fd" font-size="13" font-weight="bold">query features</text>
+
+  <!-- Density readings -->
+  <circle cx="280" cy="196" r="5" fill="none" stroke="#50fa7b" stroke-width="2"/>
+  <text x="300" y="192" fill="#50fa7b" font-size="12">high density → P(features | +1) is large</text>
+
+  <circle cx="280" cy="322" r="5" fill="none" stroke="#ff5555" stroke-width="2"/>
+  <line x1="286" y1="320" x2="430" y2="286" stroke="#ff5555" stroke-width="1" opacity="0.7"/>
+  <text x="436" y="282" fill="#ff5555" font-size="12">near zero → P(features | −1) is small</text>
+
+  <!-- Formula panel -->
+  <rect x="70" y="396" width="800" height="52" rx="10" fill="none" stroke="#bd93f9" stroke-width="1.5"/>
+  <text x="470" y="420" text-anchor="middle" fill="#bd93f9" font-size="14" font-weight="bold">P(x | outcome) = (1/n) · Σ K( ‖x − xᵢ‖ / h )   with K Gaussian</text>
+  <text x="470" y="439" text-anchor="middle" fill="#9aa0b0" font-size="11">bandwidth h sets the width of every bump: small h tracks local structure, large h smooths it away</text>
+</svg>

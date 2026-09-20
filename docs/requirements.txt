@@ -1,0 +1,8 @@
+# Python dependencies for building this documentation site.
+#
+#   pip install -r docs/requirements.txt
+#   mkdocs serve
+#
+# MkDocs is Python-based and managed separately from the Ruby bundle.
+mkdocs>=1.6
+mkdocs-material>=9.5

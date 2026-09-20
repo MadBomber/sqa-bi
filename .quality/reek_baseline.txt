@@ -1,0 +1,5 @@
+1	lib/sqa/bi/likelihood.rb
+3	lib/sqa/bi/llm_support.rb
+3	lib/sqa/bi/posterior.rb
+1	lib/sqa/bi/prior.rb
+3	lib/sqa/bi/time_series_predictor.rb

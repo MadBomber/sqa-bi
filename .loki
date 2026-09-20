@@ -1,0 +1,10 @@
+# frozen_string_literal: true
+# sqa-bi — Bayesian inference over discrete outcomes from time series data.
+
+import_up "repo_dev.loki"
+
+class Tasks
+  @@gem_name ||= "sqa-bi".freeze
+
+  header "sqa-bi v#{gem_version} — Bayesian inference for discrete outcomes"
+end
