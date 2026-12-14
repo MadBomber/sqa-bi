@@ -29,6 +29,14 @@ module SQA
       LMS_DEFAULT_BASE   = 'http://localhost:1234/v1'
       APFEL_DEFAULT_BASE = 'http://127.0.0.1:11434/v1'
       CLOUD_DEFAULT_MODEL = 'claude-haiku-4-5'
+      NO_CHAT_MODEL_LABEL = '(no chat model available)'
+
+      # RubyLLM config setting => env var holding that cloud API key
+      CLOUD_KEY_ENV = {
+        anthropic_api_key: 'ANTHROPIC_API_KEY',
+        openai_api_key: 'OPENAI_API_KEY',
+        gemini_api_key: 'GEMINI_API_KEY'
+      }.freeze
 
       def lms_api_base
         ENV.fetch('LMS_API_BASE', LMS_DEFAULT_BASE)
@@ -134,10 +142,14 @@ module SQA
       # @param provider [Symbol] :lms, :apfel, or :cloud
       # @return [String, nil]
       def local_api_base(provider)
-        case provider
-        when :lms   then lms_api_base
-        when :apfel then apfel_api_base
-        end
+        local_api_bases[provider]
+      end
+
+      # API base for every local provider, read from the environment.
+      #
+      # @return [Hash{Symbol => String}] {lms: ..., apfel: ...}
+      def local_api_bases
+        { lms: lms_api_base, apfel: apfel_api_base }
       end
 
       # One-line description of where a chat would be sent.
@@ -152,8 +164,8 @@ module SQA
       # @param base [String, nil] local server base; nil for cloud
       # @return [String]
       def resolution_label(provider, model, base)
-        target = model || '(no chat model available)'
-        base ? "#{provider} — #{target} at #{base}" : "#{provider} — #{target}"
+        target = [model, NO_CHAT_MODEL_LABEL].compact.first
+        ["#{provider} — #{target}", base].compact.join(' at ')
       end
 
       # Where the next chat built with these arguments will actually go.
@@ -214,13 +226,36 @@ module SQA
         require_local_providers
 
         RubyLLM.configure do |config|
-          config.anthropic_api_key = ENV['ANTHROPIC_API_KEY'] if ENV['ANTHROPIC_API_KEY']
-          config.openai_api_key    = ENV['OPENAI_API_KEY']    if ENV['OPENAI_API_KEY']
-          config.gemini_api_key    = ENV['GEMINI_API_KEY']    if ENV['GEMINI_API_KEY']
-          config.lms_api_base      = lms_api_base   if config.respond_to?(:lms_api_base=)
-          config.apfel_api_base    = apfel_api_base if config.respond_to?(:apfel_api_base=)
+          apply_cloud_keys(config)
+          apply_local_bases(config)
         end
         @ruby_llm_configured = true
+      end
+
+      # Copy each cloud API key present in the environment onto a
+      # RubyLLM-style config object; absent keys are left untouched.
+      #
+      # @param config [#anthropic_api_key=, #openai_api_key=, #gemini_api_key=]
+      # @param env [#[]] environment lookup, injectable for tests
+      # @return [void]
+      def apply_cloud_keys(config, env: ENV)
+        CLOUD_KEY_ENV.each do |setting, var|
+          value = env[var]
+          config.public_send(:"#{setting}=", value) if value
+        end
+      end
+
+      # Point the config at the local servers, for whichever local
+      # provider gems registered a setting for it.
+      #
+      # @param config [Object] RubyLLM-style config object
+      # @param bases [Hash{Symbol => String}] provider => API base
+      # @return [void]
+      def apply_local_bases(config, bases: local_api_bases)
+        bases.each do |provider, base|
+          writer = :"#{provider}_api_base="
+          config.public_send(writer, base) if config.respond_to?(writer)
+        end
       end
 
       # The provider gems are optional: their absence only disables the

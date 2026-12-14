@@ -134,9 +134,7 @@ module SQA
       # @param observed [Array<Numeric>] Second vector
       # @return [Float] Euclidean distance
       def euclidean_distance(query, observed)
-        raise ArgumentError, 'Feature vectors must have same dimension' unless query.size == observed.size
-
-        Math.sqrt(query.zip(observed).reduce(0.0) { |sum, (a, b)| sum + ((a - b)**2) })
+        Measures.euclidean_distance(query, observed)
       end
 
       # Gaussian kernel function

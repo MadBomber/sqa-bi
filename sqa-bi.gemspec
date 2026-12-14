@@ -52,11 +52,10 @@ Gem::Specification.new do |spec|
   spec.add_development_dependency "flay"
   spec.add_development_dependency "flog"
   spec.add_development_dependency "logger"  # no longer a default gem in Ruby 4; ruby_llm requires it
-  spec.add_development_dependency "minitest", "~> 5.0"
+  spec.add_development_dependency "minitest", "~> 6.0" # 6.x ships the `minitest` executable asgard test runs
   spec.add_development_dependency "minitest-reporters"
   spec.add_development_dependency "racc"  # flog/flay transitively need this on Ruby 4+
-  spec.add_development_dependency "rake"
-  spec.add_development_dependency "reek"  # code smell gate (rake reek_check)
+  spec.add_development_dependency "reek"  # code smell gate (asgard reek_check)
   spec.add_development_dependency "rubocop"
   spec.add_development_dependency "ruby_llm", ">= 2.0"
   spec.add_development_dependency "simplecov"

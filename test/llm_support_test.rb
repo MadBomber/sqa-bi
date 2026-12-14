@@ -100,6 +100,41 @@ class LlmSupportTest < Minitest::Test
     assert_nil LlmSupport.local_api_base(:anything_else)
   end
 
+  # Records every setter call; answers respond_to? only for listed writers.
+  class RecordingConfig
+    attr_reader :set
+
+    def initialize(writers = [])
+      @writers = writers
+      @set = {}
+    end
+
+    def respond_to_missing?(name, include_private = false)
+      @writers.include?(name) || super
+    end
+
+    def public_send(name, value)
+      @set[name] = value
+    end
+  end
+
+  def test_local_api_bases_lists_both_local_providers
+    assert_equal({ lms: LlmSupport.lms_api_base, apfel: LlmSupport.apfel_api_base },
+                 LlmSupport.local_api_bases)
+  end
+
+  def test_apply_cloud_keys_sets_only_the_keys_present
+    config = RecordingConfig.new
+    LlmSupport.apply_cloud_keys(config, env: { 'ANTHROPIC_API_KEY' => 'a-key', 'GEMINI_API_KEY' => 'g-key' })
+    assert_equal({ :anthropic_api_key= => 'a-key', :gemini_api_key= => 'g-key' }, config.set)
+  end
+
+  def test_apply_local_bases_skips_providers_the_config_does_not_know
+    config = RecordingConfig.new([:lms_api_base=])
+    LlmSupport.apply_local_bases(config, bases: { lms: 'http://l/v1', apfel: 'http://a/v1' })
+    assert_equal({ :lms_api_base= => 'http://l/v1' }, config.set)
+  end
+
   def test_resolution_label_names_the_server_for_a_local_provider
     assert_equal 'lms — qwen/qwen3.8-27b at http://localhost:1234/v1',
                  LlmSupport.resolution_label(:lms, 'qwen/qwen3.8-27b', 'http://localhost:1234/v1')

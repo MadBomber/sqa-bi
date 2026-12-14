@@ -93,9 +93,7 @@ module SQA
       #
       # @return [Float] Shannon entropy in bits
       def entropy
-        -@probabilities.values.reduce(0.0) do |sum, prob|
-          sum + (prob.positive? ? prob * Math.log2(prob) : 0)
-        end
+        Measures.entropy(@probabilities.values)
       end
 
       # Return a human-readable representation

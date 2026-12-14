@@ -73,9 +73,7 @@ module SQA
       #
       # @return [Float] Shannon entropy in bits
       def entropy
-        -@probabilities.values.reduce(0.0) do |sum, prob|
-          sum + (prob.positive? ? prob * Math.log2(prob) : 0)
-        end
+        Measures.entropy(@probabilities.values)
       end
 
       # Compute Kullback-Leibler divergence from prior to posterior
@@ -83,14 +81,9 @@ module SQA
       #
       # @return [Float] KL divergence in bits (always non-negative)
       def kl_divergence_from_prior
-        @probabilities.reduce(0.0) do |sum, (outcome, posterior_prob)|
-          prior_prob = @prior.probability(outcome)
-          if posterior_prob.positive? && prior_prob.positive?
-            sum + (posterior_prob * Math.log2(posterior_prob / prior_prob))
-          else
-            sum
-          end
-        end
+        Measures.kl_divergence(
+          @probabilities.map { |outcome, prob| [prob, @prior.probability(outcome)] }
+        )
       end
 
       # Get confidence level (1 - entropy / max_entropy)
@@ -165,24 +158,28 @@ module SQA
       #
       # @return [Hash] Normalized posterior probabilities
       def compute_posterior
-        # Compute unnormalized posterior: likelihood × prior
-        unnormalized = @prior.outcomes.each_with_object({}) do |outcome, hash|
-          likelihood = @likelihoods[outcome] || 0.0
-          prior_prob = @prior.probability(outcome)
-          hash[outcome] = likelihood * prior_prob
-        end
-
-        # Normalize to sum to 1
+        unnormalized = unnormalized_posterior
         total = unnormalized.values.sum
+        # All zeros: the data ruled nothing in, so fall back to the prior
+        return prior_distribution unless total.positive?
 
-        if total.positive?
-          unnormalized.transform_values { |v| v / total }
-        else
-          # All zeros, fall back to prior
-          @prior.outcomes.to_h do |outcome|
-            [outcome, @prior.probability(outcome)]
-          end
+        unnormalized.transform_values { |v| v / total }
+      end
+
+      # Likelihood × prior for every outcome, before normalization
+      #
+      # @return [Hash] {outcome => unnormalized posterior weight}
+      def unnormalized_posterior
+        @prior.outcomes.to_h do |outcome|
+          [outcome, (@likelihoods[outcome] || 0.0) * @prior.probability(outcome)]
         end
+      end
+
+      # The prior as a plain hash over its outcomes
+      #
+      # @return [Hash] {outcome => prior probability}
+      def prior_distribution
+        @prior.outcomes.to_h { |outcome| [outcome, @prior.probability(outcome)] }
       end
     end
   end

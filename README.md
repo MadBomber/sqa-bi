@@ -206,13 +206,12 @@ transparent background, colour used to distinguish function.
 ## Development
 
 ```bash
-asgard test        # or: bundle exec rake test
+asgard test        # or: bundle exec minitest
 asgard quality     # tests + coverage, RuboCop, Flog, Flay, Reek
 asgard rubocop
 ```
 
-Reek runs baseline-aware against `.quality/reek_baseline.txt`; ratchet the
-floor down with `asgard reek_baseline` after a genuine improvement. The
+Reek fails on any smell; what counts is set by the workspace's `.reek.yml`. The
 RuboCop config is generated from the workspace's `.rubocop.yml.common` —
 edit that file and run `asgard sync_rubocop`, not this repo's copy.
 

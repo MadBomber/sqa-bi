@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "bi/version"
+require_relative "bi/measures"
 require_relative "bi/prior"
 require_relative "bi/likelihood"
 require_relative "bi/posterior"

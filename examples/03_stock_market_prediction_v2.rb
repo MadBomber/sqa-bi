@@ -134,7 +134,7 @@ puts
 puts "Loading #{TICKER} historical data..."
 
 stock = SQA::Stock.new(ticker: TICKER)
-df = stock.df.data # Get Polars DataFrame
+df = stock.df.data # the underlying SQA::DataFrame::Table
 
 puts "Loaded #{df.height} days of #{TICKER} data"
 

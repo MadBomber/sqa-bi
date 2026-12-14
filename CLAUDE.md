@@ -85,23 +85,12 @@ keep that, and prefer it to adding warnings inside the library.
 Standard workspace setup — `asgard quality` runs tests+coverage, Flog,
 Flay, and Reek. Notes specific to this repo:
 
-- `.quality/reek_baseline.txt` grandfathers **11** smells across 5 files,
-  all deliberate:
-  - FeatureEnvy in the `reduce`-based `Prior#entropy`,
-    `Posterior#entropy`, `#kl_divergence_from_prior`, and
-    `Likelihood#euclidean_distance`.
-  - TooManyStatements in `configure_ruby_llm` and `compute_posterior`.
-  - ControlParameter in `LlmSupport.local_api_base` and
-    `.resolution_label` — both are small lookup/format functions where
-    branching on the argument *is* the function.
-  - BooleanParameter / ControlParameter on `TimeSeriesPredictor`'s
-    `update_prior:` and `reset!(keep_prior:)` — API shape, not accidents.
-
-  Regenerate with `asgard reek_baseline` after a real improvement. Note
-  the counting subtlety if you ever hand-edit the file: reek prints
-  "1 warning:" (singular) for single-smell files, so grepping for
-  "warnings:" silently drops them — derive counts from
-  `Reek::Examiner`, the way `rake reek_check` does.
+- Reek must report zero smells. The only accepted ones are in the
+  workspace `.reek.yml`: BooleanParameter / ControlParameter on
+  `TimeSeriesPredictor#initialize(update_prior:)` and
+  `#reset!(keep_prior:)`, which are API shape, not accidents. The shared
+  maths (entropy, KL divergence, Euclidean distance) lives in
+  `SQA::BI::Measures` as standalone functions.
 - `SQA::BI::Posterior#summary` sits at Flog 21.2 — above the warn
   threshold, below the fail threshold. It is a formatting heredoc.
 - `.rubocop.yml` is generated from the workspace `.rubocop.yml.common`.
