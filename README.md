@@ -180,9 +180,10 @@ ruby examples/04_llm_elicited_prior.rb          # LLM as prior elicitor
 ruby examples/05_llm_likelihood_diagnosis.rb    # LLM as likelihood function
 ```
 
-Example 03 needs the `sqa` gem, so run it in dev bundle mode
-(`asgard dev` from the workspace root, which points `BUNDLE_GEMFILE` at
-`Gemfile.local`). `examples/pure_ruby_indicators.rb` carries dependency-free
+Example 03 needs the `sqa` gem. Both bundle modes provide it: the prod
+`Gemfile` pulls the released gem in an `:examples` group, and dev mode's
+`Gemfile.local` uses the sibling checkout. The gemspec never depends on
+`sqa`. `examples/pure_ruby_indicators.rb` carries dependency-free
 SMA/EMA/RSI so the other examples stay standalone — production code should
 use `sqa-tai` instead.
 

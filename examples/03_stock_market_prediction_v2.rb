@@ -6,9 +6,9 @@
 # This example uses Bayesian inference to predict stock price movements
 # based on technical indicators using real data from the sqa gem.
 
-# NOTE: this demo needs the sqa gem, which sqa-bi does not depend on.
-# Run it in dev bundle mode (`asgard dev` from the workspace root), where
-# Gemfile.local resolves sqa from the sibling checkout.
+# NOTE: this demo needs the sqa gem, which the sqa-bi gemspec does not
+# depend on. Both Gemfiles supply it: the prod Gemfile pulls the released
+# gem (:examples group), and Gemfile.local the sibling checkout.
 
 require_relative 'common'
 require 'sqa'

@@ -88,8 +88,9 @@ Actual \ Predicted:     0   1   2   3   4
     unpredictable, and a method that reports its uncertainty honestly will tell
     you so instead of manufacturing a signal.
 
-**Requires the `sqa` gem**, which `sqa-bi` does not depend on. Run it in dev
-bundle mode (`asgard dev` at the workspace root).
+**Requires the `sqa` gem**, which the `sqa-bi` gemspec does not depend on.
+Both bundle modes supply it: the prod `Gemfile` pulls the released gem in an
+`:examples` group, and dev mode's `Gemfile.local` uses the sibling checkout.
 
 **Read it for:** delta-based feature engineering, chronological train/test
 splitting, and what class imbalance looks like from the inside.

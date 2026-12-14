@@ -29,8 +29,9 @@ depend on IT. Do not add a `sqa` dependency to the gemspec; that would
 invert the graph and create a cycle the moment `sqa` picks this gem up.
 
 `examples/03_stock_market_prediction_v2.rb` does need `sqa`, and gets it
-from `Gemfile.local` (`gem "sqa", path: "../sqa"`) in dev bundle mode
-only. Run it with `asgard dev` active at the workspace root.
+from the Gemfiles, never the gemspec: the prod `Gemfile` adds the
+released `sqa` in an `:examples` group, and `Gemfile.local` uses
+`gem "sqa", path: "../sqa"` in dev mode. It runs in either mode.
 
 ### The ruby_llm resolution, since it looks like a conflict
 
